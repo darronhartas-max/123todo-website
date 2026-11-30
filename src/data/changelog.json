@@ -1,4 +1,14 @@
 {
+  "3.9.31": [
+    {
+      "title": "🎙️ Rolling Sentence-by-Sentence Voice AI Cleanup:",
+      "desc": "Added a rolling sentence-by-sentence voice cleanup pipeline powered by Cloudflare Workers AI (@cf/meta/llama-3.1-8b-instruct-fp8-fast). Completed sentences ending in a full stop are pre-cleaned locally and polished in place for grammar, capitalization, punctuation, and filler words without disturbing live interim speech, while skipping decimals, initials, domains, and abbreviations and flushing remaining text when recording stops."
+    },
+    {
+      "title": "📅 Today's Date Badge in Edit Task Modal:",
+      "desc": "Added a minimalist, always-visible today's date pill badge beside the Edit Task modal header title, formatted to match your selected date format preference."
+    }
+  ],
   "3.9.30": [
     {
       "title": "🗑️ Delete Recurrence Trash Button in Scheduler Box:",

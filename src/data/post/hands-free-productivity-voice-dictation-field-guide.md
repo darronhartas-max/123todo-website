@@ -49,6 +49,14 @@ Speak naturally without needing post-editing:
 
 - Saying _"order 50 feet conduit pipe comma delivery for Thursday morning full stop"_ is automatically formatted into: _"Order 50 feet conduit pipe, delivery for Thursday morning."_
 
+### Rolling Sentence-by-Sentence AI Cleanup
+
+As you keep speaking, 123 ToDo automatically polishes each completed sentence in place:
+
+- Whenever you finish a sentence with a full stop, it is queued for grammar, capitalization, punctuation, and filler-word cleanup ("um", "uh") while your live spoken words keep streaming untouched at the end.
+- Smart boundary detection skips decimals (`1.5`), initials (`J. K.`), domains (`co.uk`), and abbreviations (`e.g.`) so measurements and links are never split mid-sentence.
+- When you tap stop, any remaining phrase is flushed through the cleanup pipeline and saved directly into your task or note.
+
 ### Live Spoken Editing Commands
 
 Made a mistake while dictating? You don't need to touch the keyboard:

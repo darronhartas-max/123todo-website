@@ -1,4 +1,10 @@
 {
+  "3.9.34": [
+    {
+      "title": "🧭 Cleaner Toolbar Placement for 1-2-3 Guide Pill:",
+      "desc": "Moved the 1-2-3 Guide replay pill out of the top header bar and placed it cleanly in the lower ProjectTabs toolbar row between the Projects drop-down and the Settings icon, automatically tucking the welcome banner away once the video guide is viewed."
+    }
+  ],
   "3.9.33": [
     {
       "title": "✨ Minimalist Header Declutter:",

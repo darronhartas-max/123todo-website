@@ -1,4 +1,14 @@
 {
+  "3.9.32": [
+    {
+      "title": "🎬 In-App 1-2-3 Quick-Start Video Card & Modal:",
+      "desc": "Added an inline Quick-Start Video card for first-time visitors and a responsive in-app QuickStartVideoModal (serving portrait mobile and widescreen desktop video cuts with offline fallback, a 3-bucket principle cheat sheet, and a 1-tap Add My #1 Must-Do Task launch button), plus replay triggers in the Header and Settings."
+    },
+    {
+      "title": "🎯 Self-Teaching 1-2-3 Onboarding & Expanded Priority Buckets:",
+      "desc": "Priority Buckets 1, 2, and 3 now start expanded by default for brand-new users in Lite mode so the complete 1-2-3 focus hierarchy is visible on arrival, paired with rewritten sample tasks that teach how to separate urgent Must-Dos from Should-Dos and Could-Dos without overwhelm."
+    }
+  ],
   "3.9.31": [
     {
       "title": "🎙️ Rolling Sentence-by-Sentence Voice AI Cleanup:",

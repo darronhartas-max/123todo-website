@@ -1,4 +1,14 @@
 {
+  "3.9.33": [
+    {
+      "title": "✨ Minimalist Header Declutter:",
+      "desc": "Removed the duplicate download/install icon button from the top header bar so home screen installation is handled cleanly through the prominent Add to Home Screen button in the footer and Settings."
+    },
+    {
+      "title": "🧹 Clean, Emoji-Free Sample Tasks:",
+      "desc": "Removed decorative emojis from the default onboarding sample tasks for a cleaner, more professional appearance."
+    }
+  ],
   "3.9.32": [
     {
       "title": "🎬 In-App 1-2-3 Quick-Start Video Card & Modal:",

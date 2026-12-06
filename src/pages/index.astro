@@ -210,15 +210,14 @@ const metadata = {
           <video
             id="hero-demo-video-mobile"
             class="w-full h-full object-cover rounded-2xl"
-            autoplay
             muted
             loop
             playsinline
-            preload="metadata"
+            preload="none"
             poster="/demo/123todo-123rule-demo-mobile-poster.jpg"
             aria-label="123 To Do: The 1-2-3 Rule Video Demo (Mobile)"
           >
-            <source src="/demo/123todo-123rule-demo-mobile.mp4" type="video/mp4" />
+            <source data-src="/demo/123todo-123rule-demo-mobile.mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
           <!-- Subtle Audio Control -->
@@ -244,15 +243,14 @@ const metadata = {
           <video
             id="hero-demo-video-desktop"
             class="w-full h-full object-cover rounded-3xl"
-            autoplay
             muted
             loop
             playsinline
-            preload="metadata"
+            preload="none"
             poster="/demo/123todo-123rule-demo-poster.jpg"
             aria-label="123 To Do: The 1-2-3 Rule Video Demo (Desktop)"
           >
-            <source src="/demo/123todo-123rule-demo.mp4" type="video/mp4" />
+            <source data-src="/demo/123todo-123rule-demo.mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
           <!-- Subtle Audio Control -->
@@ -276,18 +274,15 @@ const metadata = {
           const activeVideo = isMobile
             ? document.getElementById('hero-demo-video-mobile')
             : document.getElementById('hero-demo-video-desktop');
-          const inactiveVideo = isMobile
-            ? document.getElementById('hero-demo-video-desktop')
-            : document.getElementById('hero-demo-video-mobile');
 
-          // Pause and unload inactive variant to preserve bandwidth and battery
-          if (inactiveVideo) {
-            inactiveVideo.pause();
-            inactiveVideo.removeAttribute('autoplay');
-            inactiveVideo.preload = 'none';
-          }
-
+          // Attach source and autoplay only on the active viewport's video to save ~8MB bandwidth
           if (activeVideo) {
+            const source = activeVideo.querySelector('source[data-src]');
+            if (source && !source.getAttribute('src')) {
+              source.setAttribute('src', source.getAttribute('data-src'));
+              activeVideo.preload = 'metadata';
+              activeVideo.load();
+            }
             const playPromise = activeVideo.play();
             if (playPromise !== undefined) {
               playPromise.catch(function () {});
@@ -1192,24 +1187,34 @@ const metadata = {
   </div>
 
   <script is:inline>
-    const floatingCta = document.getElementById('floating-cta');
-    const dismissBtn = document.getElementById('dismiss-floating-cta');
-    let isDismissed = false;
+    (function () {
+      const floatingCta = document.getElementById('floating-cta');
+      const dismissBtn = document.getElementById('dismiss-floating-cta');
+      let isDismissed = false;
 
-    window.addEventListener('scroll', () => {
-      if (isDismissed || !floatingCta) return;
-      if (window.scrollY > 450) {
-        floatingCta.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-6');
-        floatingCta.classList.add('opacity-100', 'translate-y-0');
-      } else {
-        floatingCta.classList.add('opacity-0', 'pointer-events-none', 'translate-y-6');
-        floatingCta.classList.remove('opacity-100', 'translate-y-0');
+      window.addEventListener(
+        'scroll',
+        function () {
+          if (isDismissed || !floatingCta) return;
+          if (window.scrollY > 450) {
+            floatingCta.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-6');
+            floatingCta.classList.add('opacity-100', 'translate-y-0');
+          } else {
+            floatingCta.classList.add('opacity-0', 'pointer-events-none', 'translate-y-6');
+            floatingCta.classList.remove('opacity-100', 'translate-y-0');
+          }
+        },
+        { passive: true }
+      );
+
+      if (dismissBtn) {
+        dismissBtn.addEventListener('click', function () {
+          isDismissed = true;
+          if (floatingCta) {
+            floatingCta.classList.add('opacity-0', 'pointer-events-none', 'translate-y-6');
+          }
+        });
       }
-    });
-
-    dismissBtn?.addEventListener('click', () => {
-      isDismissed = true;
-      floatingCta?.classList.add('opacity-0', 'pointer-events-none', 'translate-y-6');
-    });
+    })();
   </script>
 </Layout>

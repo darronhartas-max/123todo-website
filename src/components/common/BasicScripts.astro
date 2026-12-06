@@ -40,27 +40,92 @@ import { UI } from 'astrowind:config';
     }
   }
 
+  function closeMobileMenu() {
+    document.querySelector('[data-aw-toggle-menu]')?.classList.remove('expanded');
+    document.body.classList.remove('overflow-hidden');
+    document.getElementById('header')?.classList.remove('h-screen', 'expanded', 'bg-page');
+    document.querySelector('#header nav')?.classList.add('hidden');
+    document.querySelector('#header > div > div:last-child')?.classList.add('hidden');
+  }
+
+  function scrollToAnchorTarget(targetEl) {
+    const getTargetY = () => {
+      const header = document.getElementById('header');
+      const headerHeight = header ? header.offsetHeight : 80;
+      return Math.max(0, window.scrollY + targetEl.getBoundingClientRect().top - headerHeight - 16);
+    };
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.scrollTo({ top: getTargetY(), behavior: 'instant' });
+      return;
+    }
+
+    const startY = window.scrollY;
+    const duration = 320;
+    const startTime = performance.now();
+
+    function step(now) {
+      const elapsed = Math.min(1, (now - startTime) / duration);
+      const ease = 1 - Math.pow(1 - elapsed, 3);
+      const currentTargetY = getTargetY();
+      window.scrollTo({ top: startY + (currentTargetY - startY) * ease, behavior: 'instant' });
+      if (elapsed < 1) {
+        requestAnimationFrame(step);
+      } else {
+        window.scrollTo({ top: getTargetY(), behavior: 'instant' });
+      }
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  let isBound = false;
+
   const onLoad = function () {
+    if (isBound) {
+      return;
+    }
+    isBound = true;
+
     let lastKnownScrollPosition = window.scrollY;
     let ticking = true;
 
     attachEvent('#header nav', 'click', function (e) {
-      if (!e.target.closest('a')) {
+      const anchor = e.target.closest('a');
+      if (!anchor) {
         return;
       }
-      document.querySelector('[data-aw-toggle-menu]')?.classList.remove('expanded');
-      document.body.classList.remove('overflow-hidden');
-      document.getElementById('header')?.classList.remove('h-screen');
-      document.getElementById('header')?.classList.remove('expanded');
-      document.getElementById('header')?.classList.remove('bg-page');
-      document.querySelector('#header nav')?.classList.add('hidden');
-      document.querySelector('#header > div > div:last-child')?.classList.add('hidden');
+
+      const rawHref = anchor.getAttribute('href') || '';
+      closeMobileMenu();
+
+      if (rawHref.includes('#')) {
+        try {
+          const targetUrl = new URL(rawHref, window.location.origin);
+          const normCurrent = window.location.pathname.replace(/\/+$/, '') || '/';
+          const normTarget = targetUrl.pathname.replace(/\/+$/, '') || '/';
+          if (targetUrl.origin === window.location.origin && normTarget === normCurrent && targetUrl.hash) {
+            const targetId = decodeURIComponent(targetUrl.hash.slice(1));
+            const targetEl = document.getElementById(targetId);
+            if (targetEl) {
+              e.preventDefault();
+              if (window.location.hash !== targetUrl.hash) {
+                history.pushState(null, '', targetUrl.hash);
+              }
+              requestAnimationFrame(() => {
+                scrollToAnchorTarget(targetEl);
+              });
+            }
+          }
+        } catch {
+          // Allow default browser navigation on non-standard URLs
+        }
+      }
     });
 
     attachEvent('[data-aw-toggle-menu]', 'click', function (_, elem) {
       elem.classList.toggle('expanded');
       document.body.classList.toggle('overflow-hidden');
-      document.getElementById('header')?.classList.toggle('h-screen');
       document.getElementById('header')?.classList.toggle('expanded');
       document.getElementById('header')?.classList.toggle('bg-page');
       document.querySelector('#header nav')?.classList.toggle('hidden');
@@ -129,6 +194,21 @@ import { UI } from 'astrowind:config';
         case 'whatsapp':
           href = `https://wa.me/?text=${text}%20${url}`;
           break;
+        case 'reddit':
+          href = `https://www.reddit.com/submit?url=${url}&title=${text}`;
+          break;
+        case 'telegram':
+          href = `https://t.me/share/url?url=${url}&text=${text}`;
+          break;
+        case 'threads':
+          href = `https://www.threads.net/intent/post?text=${text}%20${url}`;
+          break;
+        case 'bluesky':
+          href = `https://bsky.app/intent/compose?text=${text}%20${url}`;
+          break;
+        case 'pinterest':
+          href = `https://pinterest.com/pin/create/button/?url=${url}&description=${text}`;
+          break;
         case 'mail':
           href = `mailto:?subject=${encodeURIComponent('Thought you might find this useful')}&body=${text}%20${url}`;
           break;
@@ -144,23 +224,17 @@ import { UI } from 'astrowind:config';
       newlink.click();
     });
 
-    const screenSize = window.matchMedia('(max-width: 767px)');
+    const screenSize = window.matchMedia('(max-width: 1023px)');
     screenSize.addEventListener('change', function () {
-      document.querySelector('[data-aw-toggle-menu]')?.classList.remove('expanded');
-      document.body.classList.remove('overflow-hidden');
-      document.getElementById('header')?.classList.remove('h-screen');
-      document.getElementById('header')?.classList.remove('expanded');
-      document.getElementById('header')?.classList.remove('bg-page');
-      document.querySelector('#header nav')?.classList.add('hidden');
-      document.querySelector('#header > div > div:last-child')?.classList.add('hidden');
+      closeMobileMenu();
     });
 
     function applyHeaderStylesOnScroll() {
       const header = document.querySelector('#header[data-aw-sticky-header]');
       if (!header) return;
-      if (lastKnownScrollPosition > 60 && !header.classList.contains('scroll')) {
+      if (lastKnownScrollPosition > 20 && !header.classList.contains('scroll')) {
         header.classList.add('scroll');
-      } else if (lastKnownScrollPosition <= 60 && header.classList.contains('scroll')) {
+      } else if (lastKnownScrollPosition <= 20 && header.classList.contains('scroll')) {
         header.classList.remove('scroll');
       }
       ticking = false;
@@ -180,20 +254,19 @@ import { UI } from 'astrowind:config';
   };
   const onPageShow = function () {
     document.documentElement.classList.add('motion-safe:scroll-smooth');
-    const elem = document.querySelector('[data-aw-toggle-menu]');
-    if (elem) {
-      elem.classList.remove('expanded');
-    }
-    document.body.classList.remove('overflow-hidden');
-    document.getElementById('header')?.classList.remove('h-screen');
-    document.getElementById('header')?.classList.remove('expanded');
-    document.querySelector('#header nav')?.classList.add('hidden');
+    closeMobileMenu();
   };
 
-  window.onload = onLoad;
-  window.onpageshow = onPageShow;
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', onLoad, { once: true });
+  } else {
+    onLoad();
+  }
+  window.addEventListener('pageshow', onPageShow);
+  onPageShow();
 
   document.addEventListener('astro:after-swap', () => {
+    isBound = false;
     initTheme();
     onLoad();
     onPageShow();
@@ -209,6 +282,11 @@ import { UI } from 'astrowind:config';
     elements: null,
 
     start() {
+      if (this.observer) {
+        this.observer.disconnect();
+      }
+      this.animationCounter = 0;
+
       const selectors = [
         '[class*=" intersect:"]',
         '[class*=":intersect:"]',

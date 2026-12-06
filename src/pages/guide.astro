@@ -1662,22 +1662,24 @@ const metadata = {
   </a>
 
   <script is:inline>
-    const backBtn = document.getElementById('back-to-index-btn');
-    if (backBtn) {
-      window.addEventListener(
-        'scroll',
-        () => {
-          if (window.scrollY > 450) {
-            backBtn.classList.remove('hidden');
-            backBtn.classList.add('flex');
-          } else {
-            backBtn.classList.add('hidden');
-            backBtn.classList.remove('flex');
-          }
-        },
-        { passive: true }
-      );
-    }
+    (function () {
+      const backBtn = document.getElementById('back-to-index-btn');
+      if (backBtn) {
+        window.addEventListener(
+          'scroll',
+          function () {
+            if (window.scrollY > 450) {
+              backBtn.classList.remove('hidden');
+              backBtn.classList.add('flex');
+            } else {
+              backBtn.classList.add('hidden');
+              backBtn.classList.remove('flex');
+            }
+          },
+          { passive: true }
+        );
+      }
+    })();
   </script>
 
   <style is:global>

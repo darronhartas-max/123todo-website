@@ -1,4 +1,10 @@
 {
+  "3.9.38": [
+    {
+      "title": "🖼️ Updated Tutorial Video Poster Frame (0:08):",
+      "desc": "Updated the Getting Started tutorial video holding image to the crisp 0:08 intro frame across both the in-app video modal and website."
+    }
+  ],
   "3.9.37": [
     {
       "title": "✂️ Tighter Getting Started Tutorial Cut (1:47):",

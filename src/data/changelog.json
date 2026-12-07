@@ -1,4 +1,14 @@
 {
+  "3.9.39": [
+    {
+      "title": "🎙️ Accent-Resilient Save Commands:",
+      "desc": "Improved spoken \"save task\" and \"save note\" recognition to handle common regional accent and speech-to-text variations (such as \"safe\", \"saved\", \"say\", \"not\", and \"ask\"), check multiple Speech API alternatives, and detect commands split across finalized and interim speech."
+    },
+    {
+      "title": "✂️ Voice Editing on Existing Tasks & Notes:",
+      "desc": "Fixed voice editing commands (\"delete last word\", \"delete last 2 words\", \"scratch that\", \"delete last sentence\", \"change ... to ...\", and \"clear all\") when dictating into an existing task or note, across pauses, and after AI-cleaned sentences."
+    }
+  ],
   "3.9.38": [
     {
       "title": "🖼️ Updated Tutorial Video Poster Frame (0:08):",

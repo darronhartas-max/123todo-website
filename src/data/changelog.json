@@ -1,4 +1,10 @@
 {
+  "3.9.35": [
+    {
+      "title": "🎬 Narrated Getting Started Video Live In-App:",
+      "desc": "Added the new 1:48 narrated and lower-left captioned Getting Started tutorial video directly into the app Quick-Start card and in-app video modal so new visitors can immediately learn the 1-2-3 priority system."
+    }
+  ],
   "3.9.34": [
     {
       "title": "🧭 Cleaner Toolbar Placement for 1-2-3 Guide Pill:",

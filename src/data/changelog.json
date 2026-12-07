@@ -1,4 +1,14 @@
 {
+  "3.9.36": [
+    {
+      "title": "📺 Larger Quick-Start Video Modal & Full Screen Button:",
+      "desc": "Doubled the QuickStartVideoModal player size on desktop (up to 1180px wide and 68vh tall), expanded mobile playback to full edge-to-edge screen width, and added a 1-tap Full Screen button for effortless viewing of task text on any phone or monitor."
+    },
+    {
+      "title": "🎯 Auto-Hide Guide Pill on Active Use:",
+      "desc": "The 1-2-3 Guide toolbar pill now automatically disappears as soon as you add, edit, or complete your first real task, while remaining permanently accessible in Settings under App & Updates."
+    }
+  ],
   "3.9.35": [
     {
       "title": "🎬 Narrated Getting Started Video Live In-App:",

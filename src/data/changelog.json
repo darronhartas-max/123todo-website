@@ -1,4 +1,10 @@
 {
+  "3.9.37": [
+    {
+      "title": "✂️ Tighter Getting Started Tutorial Cut (1:47):",
+      "desc": "Updated the in-app Getting Started tutorial video with a tighter end trim for a snappier finish."
+    }
+  ],
   "3.9.36": [
     {
       "title": "📺 Larger Quick-Start Video Modal & Full Screen Button:",

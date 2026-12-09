@@ -1,4 +1,10 @@
 {
+  "3.9.40": [
+    {
+      "title": "✨ Simple View Typography Continuity & Neutral Task Borders:",
+      "desc": "Updated Simple View task text to match Normal mode font family, weight, and size for seamless visual continuity, and removed project colour coding from Simple View task card borders for a calmer, easier-on-the-eye layout."
+    }
+  ],
   "3.9.39": [
     {
       "title": "🎙️ Accent-Resilient Save Commands:",

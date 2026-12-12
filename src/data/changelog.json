@@ -1,4 +1,10 @@
 {
+  "3.9.41": [
+    {
+      "title": "🧹 Distraction-Free Web Experience & Share Modal Removal:",
+      "desc": "Removed the share link prompt modal, the fixed bottom social share bar, and unsolicited auto-popups for app installation and task milestones so new and returning web users can focus without interruptions."
+    }
+  ],
   "3.9.40": [
     {
       "title": "✨ Simple View Typography Continuity & Neutral Task Borders:",
